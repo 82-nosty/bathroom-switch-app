@@ -16,5 +16,8 @@ targets:
         CFBundleDisplayName: 화장실 스위치
         NSAppTransportSecurity:
           NSAllowsArbitraryLoads: true
+        NSLocalNetworkUsageDescription: "화장실 스마트 스위치(ESP32)와 통신하기 위해 로컬 네트워크 접근이 필요합니다."
+        NSBonjourServices:
+          - "_http._tcp"
         UILaunchScreen: {}
 
