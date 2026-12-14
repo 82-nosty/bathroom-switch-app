@@ -23,7 +23,7 @@ struct SwitchStatus: Codable {
 }
 
 struct ContentView: View {
-    @AppStorage("serverUrl") private var serverUrl = "http://bathroom.local:8080"
+    @AppStorage("serverUrl") private var serverUrl = "http://bathroom.local:18088"
     @AppStorage("apiToken") private var apiToken = ""
     @State private var status: SwitchStatus?
     @State private var errorMsg = ""

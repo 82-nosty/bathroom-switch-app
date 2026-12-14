@@ -110,8 +110,8 @@ class MainActivity : Activity() {
         root.addView(setupPanel, lp(0, 24))
 
         urlEdit = EditText(this).apply {
-            setText(prefs.getString("url", "http://bathroom.local:8080"))
-            hint = "http://IP:8080"
+            setText(prefs.getString("url", "http://bathroom.local:18088"))
+            hint = "http://IP:18088"
             setTextColor(Color.WHITE)
             setHintTextColor(Color.GRAY)
         }
