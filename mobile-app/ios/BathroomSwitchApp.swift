@@ -177,6 +177,7 @@ struct ContentView: View {
         guard let url = URL(string: base + path) else { return }
         var req = URLRequest(url: url)
         req.timeoutInterval = 3
+        req.setValue("BathroomSwitchApp-v1", forHTTPHeaderField: "X-App-Client")
         if !apiToken.isEmpty { req.setValue(apiToken, forHTTPHeaderField: "X-Token") }
         URLSession.shared.dataTask(with: req) { data, _, err in
             DispatchQueue.main.async {

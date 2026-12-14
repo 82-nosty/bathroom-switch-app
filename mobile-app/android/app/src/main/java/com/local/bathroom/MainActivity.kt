@@ -182,6 +182,7 @@ class MainActivity : Activity() {
                 val conn = (URL(base + path).openConnection() as HttpURLConnection).apply {
                     connectTimeout = 2500
                     readTimeout = 2500
+                    setRequestProperty("X-App-Client", "BathroomSwitchApp-v1")
                     if (tok.isNotEmpty()) setRequestProperty("X-Token", tok)
                 }
                 val code = conn.responseCode
