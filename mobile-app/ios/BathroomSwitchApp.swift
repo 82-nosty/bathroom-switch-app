@@ -25,6 +25,9 @@ struct SwitchStatus: Codable {
 struct ContentView: View {
     @AppStorage("serverUrl") private var serverUrl = "http://bathroom.local:18088"
     @AppStorage("apiToken") private var apiToken = ""
+    @State private var draftUrl = ""
+    @State private var draftToken = ""
+    @State private var savedBanner = ""
     @State private var status: SwitchStatus?
     @State private var errorMsg = ""
     private let timer = Timer.publish(every: 2.0, on: .main, in: .common).autoconnect()
@@ -47,7 +50,11 @@ struct ContentView: View {
                 .padding()
             }
             .navigationTitle("화장실 스위치")
-            .onAppear { fetchStatus() }
+            .onAppear {
+                draftUrl = serverUrl
+                draftToken = apiToken
+                fetchStatus()
+            }
             .onReceive(timer) { _ in fetchStatus() }
         }
     }
@@ -159,11 +166,23 @@ struct ContentView: View {
     private var serverConfigCard: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("서버 연결 설정").font(.headline)
-            TextField("http://IP:8080", text: $serverUrl)
+            TextField("http://IP:18088", text: $draftUrl)
                 .textFieldStyle(.roundedBorder)
                 .autocapitalization(.none)
-            SecureField("API 토큰 (선택)", text: $apiToken)
+                .disableAutocorrection(true)
+            SecureField("API 토큰 (선택)", text: $draftToken)
                 .textFieldStyle(.roundedBorder)
+            Button("서버 주소/토큰 저장 및 연결") {
+                serverUrl = draftUrl.trimmingCharacters(in: .whitespacesAndNewlines)
+                apiToken = draftToken.trimmingCharacters(in: .whitespacesAndNewlines)
+                savedBanner = "저장됨! 연결 시도 중..."
+                UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                fetchStatus()
+            }
+            .buttonStyle(ActionStyle(color: .blue))
+            if !savedBanner.isEmpty {
+                Text(savedBanner).font(.caption).foregroundColor(.green)
+            }
         }
         .padding()
         .background(Color(.secondarySystemBackground))
@@ -176,7 +195,7 @@ struct ContentView: View {
         let base = serverUrl.trimmingCharacters(in: CharacterSet(charactersIn: "/ "))
         guard let url = URL(string: base + path) else { return }
         var req = URLRequest(url: url)
-        req.timeoutInterval = 3
+        req.timeoutInterval = 6
         req.setValue("BathroomSwitchApp-v1", forHTTPHeaderField: "X-App-Client")
         if !apiToken.isEmpty { req.setValue(apiToken, forHTTPHeaderField: "X-Token") }
         URLSession.shared.dataTask(with: req) { data, _, err in
