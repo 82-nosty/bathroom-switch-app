@@ -1,0 +1,13 @@
+# Sensitive / Local-only files (Wi-Fi credentials)
+bathroom_switch/
+check_apology.py
+esp32_raw.png
+preview_check.png
+horn_preview.png
+
+# Build artifacts
+mobile-app/android/.gradle/
+mobile-app/android/app/build/
+mobile-app/android/build/
+mobile-app/ios/build/
+mobile-app/ios/*.xcodeproj/
